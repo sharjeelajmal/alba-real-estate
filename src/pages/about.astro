@@ -1,0 +1,36 @@
+---
+import chloe from '@/assets/images/chloe-alba.jpg';
+import Cta from '@/components/pages/Home/Cta.astro';
+import Team from '@/components/pages/Home/Team.astro';
+import FeatureGrid from '@/components/shared/FeatureGrid.astro';
+import PageHero from '@/components/shared/PageHero.astro';
+import { ROUTES } from '@/constants/navigation';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/lib/site';
+
+const VALUES = [
+  { title: 'One team, one plan', text: 'Your agent and your lender work side by side, so your offer, your loan and your timeline stay in sync.' },
+  { title: 'Straight answers', text: 'We explain your options in plain English, including the ones that might not be right for you.' },
+  { title: 'Always reachable', text: 'Call, text or email. You will hear back quickly, and you will always know what happens next.' },
+  { title: 'Here after closing', text: 'Questions about refinancing, a future move or an investment property? We are still a call away.' },
+];
+---
+
+<BaseLayout
+  title={`About | ${site.name}`}
+  description="Meet Chloe Alba, Realtor, and Jorge Alba, Mortgage Advisor. Alba Real Estate Group brings real estate and mortgage guidance together in Denver, Colorado."
+>
+  <PageHero
+    label="About us"
+    lines={['Real estate and mortgage,', 'side by side.']}
+    intro="Alba Real Estate Group is Chloe and Jorge Alba. Chloe guides you through buying and selling, Jorge handles the financing, and you get one team that sees the whole picture."
+    primary={{ label: 'Book a free 15-minute call', href: site.links.calendly, external: true, track: 'ScheduleCallClick' }}
+    secondary={{ label: 'Contact us', href: ROUTES.contact }}
+    image={chloe}
+    imageAlt="Chloe Alba, Realtor"
+    caption={`<span class="font-semibold text-ink">Chloe Alba</span> &nbsp;Realtor, ${site.licenses.brokerage}`}
+  />
+  <Team />
+  <FeatureGrid label="How we work" title="What you can expect from us" items={VALUES} />
+  <Cta />
+</BaseLayout>

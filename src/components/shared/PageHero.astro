@@ -1,0 +1,82 @@
+---
+/** Inner-page hero: small label, two-line serif title, intro and up to two actions. Optional portrait on the right. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Action {
+  label: string;
+  href: string;
+  external?: boolean;
+  track?: string;
+}
+interface Props {
+  label: string;
+  lines: string[];
+  intro: string;
+  primary?: Action;
+  secondary?: Action;
+  image?: ImageMetadata;
+  imageAlt?: string;
+  caption?: string;
+}
+const { label, lines, intro, primary, secondary, image, imageAlt = '', caption } = Astro.props;
+---
+
+<section class="overflow-hidden bg-paper" aria-labelledby="page-title">
+  <div class:list={['mx-auto grid max-w-[72rem] items-center gap-12 px-(--spacing-container) pt-10 pb-16 sm:pt-16 sm:pb-20 lg:pt-20', image && 'lg:grid-cols-[1.15fr_0.85fr] lg:gap-16']}>
+    <div>
+      <p class="flex items-center gap-3 text-xs font-medium text-stone animate-fade">
+        <span class="h-px w-7 bg-stone/60" aria-hidden="true"></span>
+        {label}
+      </p>
+      <h1 id="page-title" class="mt-5 max-w-[16ch] font-heading text-[2.4rem] leading-[1.03] font-semibold tracking-[-0.015em] text-ink sm:text-[3.5rem] lg:max-w-none lg:text-[3.9rem]">
+        {
+          lines.map((line, i) => (
+            <span class="block overflow-hidden pb-[0.08em]">
+              <span class="block animate-rise" style={`animation-delay:${100 + i * 120}ms`}>{line}</span>
+            </span>
+          ))
+        }
+      </h1>
+      <p class="mt-6 max-w-[34rem] text-base leading-[1.7] text-graphite animate-fade animation-delay-400 sm:text-[1.0625rem]">{intro}</p>
+      {
+        (primary || secondary) && (
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 animate-fade animation-delay-500">
+            {primary && (
+              <a
+                href={primary.href}
+                target={primary.external ? '_blank' : undefined}
+                rel={primary.external ? 'noopener' : undefined}
+                data-track={primary.track}
+                class="inline-flex h-13 items-center rounded-[3px] bg-ink px-6 text-[0.9375rem] font-semibold whitespace-nowrap text-white transition-colors duration-300 hover:bg-black sm:px-7"
+              >
+                {primary.label}
+              </a>
+            )}
+            {secondary && (
+              <a
+                href={secondary.href}
+                target={secondary.external ? '_blank' : undefined}
+                rel={secondary.external ? 'noopener' : undefined}
+                data-track={secondary.track}
+                class="text-[0.9375rem] font-medium whitespace-nowrap text-ink underline decoration-stone/50 underline-offset-[6px] transition-colors hover:decoration-ink"
+              >
+                {secondary.label}
+              </a>
+            )}
+          </div>
+        )
+      }
+    </div>
+    {
+      image && (
+        <figure class="mx-auto w-[min(80%,22rem)] animate-panel animation-delay-300 lg:w-full lg:max-w-[24rem]">
+          <div class="aspect-[4/5] overflow-hidden rounded-[2px] bg-hairline">
+            <Image src={image} alt={imageAlt} widths={[400, 600, 800]} sizes="(min-width: 1024px) 384px, 80vw" loading="eager" fetchpriority="high" class="size-full object-cover object-top" />
+          </div>
+          {caption && <figcaption class="mt-3 text-[0.8125rem] text-graphite" set:html={caption} />}
+        </figure>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,34 @@
+---
+/** A real sequence (buying, selling, loan process): numbered rows with a thin rule. */
+interface Step {
+  title: string;
+  text: string;
+}
+interface Props {
+  label: string;
+  title: string;
+  steps: Step[];
+  tone?: 'white' | 'paper';
+}
+const { label, title, steps, tone = 'paper' } = Astro.props;
+---
+
+<section class:list={['border-t border-hairline', tone === 'white' ? 'bg-white' : 'bg-paper']}>
+  <div class="mx-auto max-w-[72rem] px-(--spacing-container) py-16 sm:py-24">
+    <div class="max-w-[36rem]" data-reveal>
+      <p class="text-xs font-medium text-stone">{label}</p>
+      <h2 class="mt-4 font-heading text-[2.1rem] leading-[1.05] font-semibold text-ink sm:text-[2.8rem]">{title}</h2>
+    </div>
+    <ol class="mt-12 border-t border-hairline">
+      {
+        steps.map((step, i) => (
+          <li data-reveal style={`transition-delay:${(i % 3) * 70}ms`} class="grid gap-2 border-b border-hairline py-7 sm:grid-cols-[5rem_14rem_1fr] sm:gap-8">
+            <span class="font-heading text-[1.6rem] leading-none font-semibold text-stone">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="text-base font-semibold text-ink">{step.title}</h3>
+            <p class="text-[0.9375rem] leading-[1.7] text-graphite">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

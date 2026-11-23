@@ -4,6 +4,9 @@ export const ROUTES = {
   home: '/',
   about: '/about/',
   services: '/services/',
+  buying: '/buying/',
+  selling: '/selling/',
+  mortgage: '/mortgage/',
   contact: '/contact/',
   privacy: '/privacy-policy/',
   terms: '/terms-of-use/',
@@ -13,9 +16,10 @@ export const ROUTES = {
 } as const;
 
 export const MAIN_NAV: readonly NavItem[] = [
-  { label: 'Home', href: ROUTES.home },
   { label: 'About', href: ROUTES.about },
-  { label: 'Services', href: ROUTES.services },
+  { label: 'Buying', href: ROUTES.buying },
+  { label: 'Selling', href: ROUTES.selling },
+  { label: 'Mortgage', href: ROUTES.mortgage },
   { label: 'Contact', href: ROUTES.contact },
 ];
 

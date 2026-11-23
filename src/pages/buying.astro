@@ -1,0 +1,48 @@
+---
+import chloe from '@/assets/images/chloe-alba.jpg';
+import Cta from '@/components/pages/Home/Cta.astro';
+import Resources from '@/components/pages/Home/Resources.astro';
+import FeatureGrid from '@/components/shared/FeatureGrid.astro';
+import PageHero from '@/components/shared/PageHero.astro';
+import Steps from '@/components/shared/Steps.astro';
+import { ROUTES } from '@/constants/navigation';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/lib/site';
+
+const EXPECT = [
+  { title: 'A plan that starts with your budget', text: 'Jorge helps you understand what you can comfortably afford before you fall in love with a home.' },
+  { title: 'Homes that actually fit', text: 'Chloe narrows the search to neighborhoods and homes that match your needs, commute and long-term goals.' },
+  { title: 'Strong, well-timed offers', text: 'With your financing already lined up, your offer is clean and competitive when the right home comes along.' },
+  { title: 'Clear communication', text: 'Regular updates through inspection, appraisal and underwriting, so you always know where things stand.' },
+  { title: 'Careful negotiation', text: 'From price to repairs to closing costs, we negotiate with your interests first.' },
+  { title: 'First-time buyer support', text: 'Down payment assistance, low-down-payment loans and every step explained along the way.' },
+];
+const STEPS = [
+  { title: 'Free 15-minute call', text: 'Tell us what you are looking for, your timeline and any questions. No pressure.' },
+  { title: 'Get pre-approved', text: 'Jorge reviews your options, including down payment assistance, and gets you a pre-approval you can shop with.' },
+  { title: 'Tour homes', text: 'Chloe sets up a search, schedules showings and gives you honest feedback on every home.' },
+  { title: 'Make an offer', text: 'We look at comparable sales together and write an offer that is strong without overpaying.' },
+  { title: 'Inspection and appraisal', text: 'We guide you through inspections, negotiate repairs and keep the loan moving on schedule.' },
+  { title: 'Close and get your keys', text: 'Final walkthrough, signing and the best part: keys in hand.' },
+];
+---
+
+<BaseLayout
+  title={`Buying a Home in Colorado | ${site.name}`}
+  description="Buy your home with one team for the search and the loan. Chloe Alba, Realtor, and Jorge Alba, Mortgage Advisor, guide first-time and repeat buyers in Colorado."
+>
+  <PageHero
+    label="Buying"
+    lines={['Buying a home,', 'without the guesswork.']}
+    intro="Chloe guides your search and negotiation, while Jorge lines up the right loan. Your search, your offer and your financing move together from day one."
+    primary={{ label: 'Book a free 15-minute call', href: site.links.calendly, external: true, track: 'ScheduleCallClick' }}
+    secondary={{ label: 'Take the 1-minute quiz', href: ROUTES.quiz, track: 'QuizClick' }}
+    image={chloe}
+    imageAlt="Chloe Alba, Realtor"
+    caption={`<span class="font-semibold text-ink">Chloe Alba</span> &nbsp;Realtor`}
+  />
+  <FeatureGrid label="What to expect" title="What it is like to buy with us" items={EXPECT} />
+  <Steps label="The process" title="From first call to closing day" steps={STEPS} />
+  <Resources />
+  <Cta />
+</BaseLayout>

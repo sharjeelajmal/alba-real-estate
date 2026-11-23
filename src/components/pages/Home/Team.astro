@@ -1,0 +1,52 @@
+---
+/** Meet Jorge and Chloe: portraits, roles, bios and licences. */
+import { Image } from 'astro:assets';
+import chloe from '@/assets/images/chloe-alba.jpg';
+import jorge from '@/assets/images/jorge-alba.jpg';
+import { site } from '@/lib/site';
+
+const { individualNmls, realtorLicense, jorgeRealtorLicense, brokerage } = site.licenses;
+const PHOTOS = { 'Jorge Alba': jorge, 'Chloe Alba': chloe } as const;
+const LICENSE: Record<string, string> = {
+  'Jorge Alba': `NMLS #${individualNmls} | CO Real Estate License ${jorgeRealtorLicense}`,
+  'Chloe Alba': `CO Real Estate License ${realtorLicense} | ${brokerage}`,
+};
+const ROLE: Record<string, string> = { 'Jorge Alba': 'Mortgage Advisor & Realtor', 'Chloe Alba': 'Realtor' };
+const team = [...site.team].sort((a) => (a.name.startsWith('Chloe') ? -1 : 1));
+---
+
+<section class="bg-paper" aria-labelledby="team-title">
+  <div class="mx-auto max-w-[72rem] px-(--spacing-container) py-16 sm:py-24">
+    <div class="max-w-[36rem]" data-reveal>
+      <p class="text-xs font-medium text-stone">Meet the team</p>
+      <h2 id="team-title" class="mt-4 font-heading text-[2.1rem] leading-[1.05] font-semibold text-ink sm:text-[2.8rem]">The people you'll work with</h2>
+    </div>
+
+    <div class="mt-12 grid gap-14 sm:grid-cols-2 sm:gap-10 lg:gap-16">
+      {
+        team.map((m, i) => (
+          <article data-reveal style={`transition-delay:${i * 100}ms`}>
+            <div class="aspect-[4/5] overflow-hidden rounded-[2px] bg-hairline">
+              <Image
+                src={PHOTOS[m.name as keyof typeof PHOTOS]}
+                alt={m.name}
+                widths={[400, 640, 900]}
+                sizes="(min-width: 640px) 45vw, 90vw"
+                class="size-full object-cover object-top transition-transform duration-[1.2s] ease-out-expo hover:scale-[1.02]"
+              />
+            </div>
+            <h3 class="mt-6 font-heading text-[1.75rem] leading-none font-semibold text-ink">{m.name}</h3>
+            <p class="mt-2 text-[0.875rem] font-medium text-ink">{ROLE[m.name] ?? m.role}</p>
+            <p class="mt-1 text-xs text-stone">{LICENSE[m.name]}</p>
+            <p class="mt-4 text-[0.9375rem] leading-[1.7] text-graphite">{m.bio}</p>
+            {m.instagram && (
+              <a href={m.instagram} target="_blank" rel="noopener" class="mt-4 inline-block text-[0.875rem] font-medium text-ink underline decoration-hairline underline-offset-4 transition-colors hover:decoration-ink">
+                Follow on Instagram
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

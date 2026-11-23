@@ -1,0 +1,47 @@
+---
+/** Free resources: the two guides (real covers) and the quiz. */
+import { Image } from 'astro:assets';
+import ftCover from '@/assets/images/guides/first-time-homebuyer-cover.jpg';
+import seCover from '@/assets/images/guides/self-employed-borrower-cover.jpg';
+import { ROUTES } from '@/constants/navigation';
+
+const GUIDES = [
+  { title: 'First-Time Homebuyer Guide', text: 'Colorado low-down-payment loans and down payment assistance, step by step.', href: ROUTES.firstTimeGuide, cover: ftCover },
+  { title: 'Self-Employed Borrower Guide', text: 'Four ways to qualify using your business income.', href: ROUTES.selfEmployedGuide, cover: seCover },
+];
+---
+
+<section class="border-t border-hairline bg-white" aria-labelledby="resources-title">
+  <div class="mx-auto max-w-[72rem] px-(--spacing-container) py-16 sm:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+      <div class="max-w-[34rem]">
+        <p class="text-xs font-medium text-stone">Free resources</p>
+        <h2 id="resources-title" class="mt-4 font-heading text-[2.1rem] leading-[1.05] font-semibold text-ink sm:text-[2.8rem]">Start with the basics</h2>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+      {
+        GUIDES.map((g, i) => (
+          <a href={g.href} class="group/card block" data-reveal style={`transition-delay:${i * 80}ms`}>
+            <div class="grid aspect-[4/3] place-items-center overflow-hidden rounded-[2px] bg-paper">
+              <Image src={g.cover} alt="" widths={[240, 360]} sizes="180px" class="w-[46%] shadow-[0_20px_40px_-16px_rgb(20_19_17/0.35)] transition-transform duration-700 ease-out-expo group-hover/card:-translate-y-1.5 group-hover/card:rotate-[-1.5deg]" />
+            </div>
+            <h3 class="mt-5 text-base font-semibold text-ink">{g.title}</h3>
+            <p class="mt-1.5 text-[0.875rem] leading-relaxed text-graphite">{g.text}</p>
+            <span class="mt-3 inline-block text-[0.875rem] font-medium text-ink underline decoration-hairline underline-offset-4 group-hover/card:decoration-ink">Get the free guide</span>
+          </a>
+        ))
+      }
+      <a href={ROUTES.quiz} data-track="QuizClick" class="group/card block" data-reveal style="transition-delay:160ms">
+        <div class="flex aspect-[4/3] flex-col justify-between rounded-[2px] bg-ink p-7 text-white">
+          <span class="text-xs font-medium text-white/50">About 1 minute</span>
+          <span class="font-heading text-[2rem] leading-[1.05] font-semibold transition-transform duration-500 ease-out-expo group-hover/card:translate-x-1">Buying or refinancing? Find your next step.</span>
+        </div>
+        <h3 class="mt-5 text-base font-semibold text-ink">Purchase & Refinance Quiz</h3>
+        <p class="mt-1.5 text-[0.875rem] leading-relaxed text-graphite">Answer a few questions and Jorge will send the options that fit you.</p>
+        <span class="mt-3 inline-block text-[0.875rem] font-medium text-ink underline decoration-hairline underline-offset-4 group-hover/card:decoration-ink">Take the quiz</span>
+      </a>
+    </div>
+  </div>
+</section>

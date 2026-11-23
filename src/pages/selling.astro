@@ -1,0 +1,46 @@
+---
+import chloe from '@/assets/images/chloe-alba.jpg';
+import Cta from '@/components/pages/Home/Cta.astro';
+import FeatureGrid from '@/components/shared/FeatureGrid.astro';
+import PageHero from '@/components/shared/PageHero.astro';
+import Steps from '@/components/shared/Steps.astro';
+import { ROUTES } from '@/constants/navigation';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/lib/site';
+
+const EXPECT = [
+  { title: 'Pricing based on real data', text: 'A clear look at recent sales and current competition, so your home is priced to sell and not to sit.' },
+  { title: 'Preparation that pays off', text: 'Practical advice on repairs, staging and timing, focused on what buyers in your area actually value.' },
+  { title: 'Marketing that gets seen', text: 'Professional listing presentation and promotion to put your home in front of serious buyers.' },
+  { title: 'Weekly updates', text: 'Showing feedback, online activity and next steps every week, without you having to ask.' },
+  { title: 'Strong negotiation', text: 'We review every offer with you, including terms and financing strength, not just the price.' },
+  { title: 'Buying your next home too', text: 'Selling and buying at the same time? We coordinate both, and Jorge can help plan the financing.' },
+];
+const STEPS = [
+  { title: 'Free 15-minute call', text: 'Tell us about your home, your timing and where you are headed next.' },
+  { title: 'Home value review', text: 'Chloe prepares a pricing review based on recent sales and current listings near you.' },
+  { title: 'Prepare and list', text: 'We plan any updates, schedule photos and launch your listing.' },
+  { title: 'Showings and offers', text: 'We manage showings, share feedback and walk you through every offer.' },
+  { title: 'Under contract', text: 'We handle inspection requests, appraisal and deadlines so nothing slips.' },
+  { title: 'Closing day', text: 'Final signing and a smooth handoff to the new owners.' },
+];
+---
+
+<BaseLayout
+  title={`Selling Your Home in Colorado | ${site.name}`}
+  description="Sell your home with clear pricing, smart preparation and weekly updates. Chloe Alba, Realtor with Realty of America, serving Denver and Colorado."
+>
+  <PageHero
+    label="Selling"
+    lines={['Sell with a plan,', 'not a guess.']}
+    intro="From pricing to closing, Chloe handles the details and keeps you informed every week. If you are buying your next home too, we coordinate both moves."
+    primary={{ label: 'Request a home value review', href: site.links.calendly, external: true, track: 'ScheduleCallClick' }}
+    secondary={{ label: 'Contact us', href: ROUTES.contact }}
+    image={chloe}
+    imageAlt="Chloe Alba, Realtor"
+    caption={`<span class="font-semibold text-ink">Chloe Alba</span> &nbsp;Realtor, ${site.licenses.brokerage}`}
+  />
+  <FeatureGrid label="What to expect" title="What it is like to sell with us" items={EXPECT} />
+  <Steps label="The process" title="How selling works" steps={STEPS} />
+  <Cta />
+</BaseLayout>

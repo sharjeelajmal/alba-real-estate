@@ -1,0 +1,52 @@
+---
+import jorge from '@/assets/images/jorge-alba.jpg';
+import Cta from '@/components/pages/Home/Cta.astro';
+import Resources from '@/components/pages/Home/Resources.astro';
+import FeatureGrid from '@/components/shared/FeatureGrid.astro';
+import PageHero from '@/components/shared/PageHero.astro';
+import Steps from '@/components/shared/Steps.astro';
+import { ROUTES } from '@/constants/navigation';
+import guides from '@/data/guides.json';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/lib/site';
+
+const { individualNmls, companyName, companyNmls } = site.licenses;
+const BUYER_PROGRAMS = guides['first-time-homebuyer'].steps.map((s) => ({ title: s.title, text: s.text }));
+const SELF_EMPLOYED = guides['self-employed-borrower'].steps.map((s) => ({ title: s.title, text: s.text }));
+const MORE = [
+  { title: 'Refinance', text: 'Lower your payment, shorten your term or remove mortgage insurance when the numbers make sense.' },
+  { title: 'Cash-out refinance', text: 'Use your home equity for renovations, debt payoff or your next investment.' },
+  { title: 'DSCR investor loans', text: 'Qualify a rental property on its expected rental income instead of your personal income.' },
+  { title: 'Fix-and-flip loans', text: 'Short-term financing for buying and renovating investment properties.' },
+];
+const STEPS = [
+  { title: 'Free 15-minute call', text: 'Share your goals and timeline. Jorge will explain which programs may fit.' },
+  { title: 'Apply securely online', text: 'A short online application and a list of the documents you will need.' },
+  { title: 'Pre-approval', text: 'Know your budget and payment range before you make an offer.' },
+  { title: 'Loan processing', text: 'Appraisal, underwriting and conditions, with updates at every step.' },
+  { title: 'Closing', text: 'Review your final numbers, sign and get your keys.' },
+];
+const NOTE = '*Down payments and credit scores shown are examples. Eligibility, rates, terms and program availability vary and are subject to credit approval and underwriting.';
+---
+
+<BaseLayout
+  title={`Mortgage Options in Colorado, California & Arizona | ${site.name}`}
+  description={`Purchase and refinance loans, down payment assistance and self-employed programs with Jorge Alba, Mortgage Advisor, NMLS #${individualNmls}.`}
+>
+  <PageHero
+    label="Mortgage"
+    lines={['The right loan,', 'explained clearly.']}
+    intro={`Jorge Alba helps first-time buyers, move-up buyers, self-employed borrowers and investors find financing that fits. Licensed in ${site.licensedStates}.`}
+    primary={{ label: 'Apply online', href: site.links.apply, external: true }}
+    secondary={{ label: 'Book a free 15-minute call', href: site.links.calendly, external: true, track: 'ScheduleCallClick' }}
+    image={jorge}
+    imageAlt="Jorge Alba, Mortgage Advisor"
+    caption={`<span class="font-semibold text-ink">Jorge Alba</span> &nbsp;NMLS #${individualNmls} | ${companyName}, NMLS #${companyNmls}`}
+  />
+  <FeatureGrid label="Buying your first home" title="Low down payment options in Colorado" items={BUYER_PROGRAMS} note={NOTE} />
+  <FeatureGrid label="Self-employed" title="Qualify on your business income" items={SELF_EMPLOYED} note={NOTE} tone="paper" />
+  <FeatureGrid label="More options" title="Refinancing and investment loans" items={MORE} />
+  <Steps label="The process" title="How getting a loan works" steps={STEPS} />
+  <Resources />
+  <Cta />
+</BaseLayout>

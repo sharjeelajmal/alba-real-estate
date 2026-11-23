@@ -1,0 +1,37 @@
+---
+/** Section with a heading on the left and a hairline grid of short items on the right. */
+interface Item {
+  title: string;
+  text: string;
+}
+interface Props {
+  label: string;
+  title: string;
+  intro?: string;
+  items: Item[];
+  note?: string;
+  tone?: 'white' | 'paper';
+}
+const { label, title, intro, items, note, tone = 'white' } = Astro.props;
+---
+
+<section class:list={['border-t border-hairline', tone === 'white' ? 'bg-white' : 'bg-paper']}>
+  <div class="mx-auto grid max-w-[72rem] gap-10 px-(--spacing-container) py-16 sm:py-24 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+    <div data-reveal>
+      <p class="text-xs font-medium text-stone">{label}</p>
+      <h2 class="mt-4 font-heading text-[2.1rem] leading-[1.05] font-semibold text-ink sm:text-[2.8rem]">{title}</h2>
+      {intro && <p class="mt-5 max-w-[28rem] text-[0.9375rem] leading-[1.7] text-graphite">{intro}</p>}
+    </div>
+    <ul class="grid border-t border-hairline sm:grid-cols-2">
+      {
+        items.map((item, i) => (
+          <li data-reveal style={`transition-delay:${(i % 4) * 70}ms`} class:list={['border-b border-hairline py-7', i % 2 === 0 ? 'sm:pr-8' : 'sm:border-l sm:pl-8']}>
+            <h3 class="text-base font-semibold text-ink">{item.title}</h3>
+            <p class="mt-2 text-[0.875rem] leading-[1.65] text-graphite">{item.text}</p>
+          </li>
+        ))
+      }
+      {note && <li class="pt-5 text-[0.6875rem] leading-relaxed text-stone sm:col-span-2">{note}</li>}
+    </ul>
+  </div>
+</section>

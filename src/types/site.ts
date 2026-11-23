@@ -44,6 +44,8 @@ export interface SiteSettings {
   links: {
     calendly: string;
     nmlsConsumerAccess: string;
+    /** Jorge's secure online loan application */
+    apply: string;
   };
   disclaimer: string;
   /** Leave a URL empty to hide that icon */
