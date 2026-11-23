@@ -1,0 +1,18 @@
+---
+/** Temporary client preview of the homepage while the bare domain still opens the guide. Delete when the homepage goes live. */
+import Cta from '@/components/pages/Home/Cta.astro';
+import Hero from '@/components/pages/Home/Hero.astro';
+import Resources from '@/components/pages/Home/Resources.astro';
+import Services from '@/components/pages/Home/Services.astro';
+import Team from '@/components/pages/Home/Team.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { site } from '@/lib/site';
+---
+
+<BaseLayout title={`${site.name} | Home preview`} description="Homepage preview." noindex>
+  <Hero />
+  <Services />
+  <Team />
+  <Resources />
+  <Cta />
+</BaseLayout>
