@@ -28,6 +28,10 @@ const { variant = 'site', ...seo } = Astro.props;
     <Seo {...seo} />
     <Analytics />
     <slot name="head" />
+    <!-- Content manager: invite and password-reset emails link to the site root; hand the token to /admin/ -->
+    <script is:inline>
+      if (/(invite|recovery|confirmation|email_change)_token=/.test(location.hash)) location.replace('/admin/' + location.hash);
+    </script>
   </head>
   <body class="flex min-h-dvh flex-col">
     <a

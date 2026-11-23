@@ -1,0 +1,160 @@
+# Content manager for albarealestategroup.com
+# Editors sign in with their email (Netlify Identity). Every save commits to the repository and Netlify redeploys in about a minute.
+
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    update: 'Content: update {{collection}} "{{slug}}"'
+
+# Run `npx decap-server` alongside `npm run dev` to edit locally without signing in
+local_backend: true
+
+site_url: https://albarealestategroup.com
+display_url: https://albarealestategroup.com
+logo_url: /favicon.svg
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: settings
+    label: Business details
+    description: Contact details, bios, licenses and tracking used across the whole website.
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Contact, team and licenses
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: name, label: Business name, widget: string }
+          - { name: tagline, label: Tagline, widget: string, required: false }
+          - label: Contact
+            name: contact
+            widget: object
+            fields:
+              - { name: phone, label: Phone, widget: string }
+              - { name: email, label: Email, widget: string }
+              - { name: address, label: Office address, widget: string }
+          - label: Team
+            name: team
+            widget: list
+            allow_add: false
+            allow_delete: false
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - { name: role, label: Role, widget: string }
+              - { name: bio, label: Bio, widget: text }
+              - { name: instagram, label: Instagram link, widget: string, required: false }
+          - label: Licenses (keep exactly as issued)
+            name: licenses
+            widget: object
+            collapsed: true
+            fields:
+              - { name: individualNmls, label: Jorge NMLS number, widget: string }
+              - { name: companyName, label: Mortgage company, widget: string }
+              - { name: companyNmls, label: Mortgage company NMLS, widget: string }
+              - label: State mortgage licenses
+                name: stateLicenses
+                widget: list
+                summary: '{{fields.state}} {{fields.number}}'
+                fields:
+                  - { name: state, label: State, widget: string }
+                  - { name: number, label: License number, widget: string }
+              - { name: jorgeRealtorLicense, label: Jorge real estate license, widget: string }
+              - { name: realtorName, label: Realtor name, widget: string }
+              - { name: realtorLicense, label: Chloe real estate license, widget: string }
+              - { name: brokerage, label: Brokerage, widget: string }
+          - { name: licensedStates, label: Licensed states (short), widget: string }
+          - label: Links
+            name: links
+            widget: object
+            collapsed: true
+            fields:
+              - { name: calendly, label: Booking link (Calendly), widget: string }
+              - { name: apply, label: Online loan application, widget: string }
+              - { name: nmlsConsumerAccess, label: NMLS Consumer Access, widget: string }
+          - { name: disclaimer, label: Lending disclaimer, widget: text }
+          - label: Tracking
+            name: tracking
+            widget: object
+            collapsed: true
+            fields:
+              - { name: metaPixelId, label: Meta Pixel ID, widget: string, required: false }
+              - { name: ga4Id, label: Google Analytics ID, widget: string, required: false }
+
+  - name: guides
+    label: Guide landing pages
+    description: Text and PDF for the two Meta ads landing pages.
+    editor: { preview: false }
+    files:
+      - name: guides
+        label: Both guides
+        file: src/data/guides.json
+        format: json
+        fields:
+          - label: First-Time Homebuyer Guide
+            name: first-time-homebuyer
+            widget: object
+            fields: &guideFields
+              - { name: headline, label: Headline (line 1), widget: string }
+              - { name: headlineAccent, label: Headline (line 2), widget: string }
+              - { name: intro, label: Intro, widget: text }
+              - { name: introBy, label: Byline under intro, widget: string, required: false }
+              - { name: highlights, label: "What's inside (short points)", widget: list, field: { name: item, label: Point, widget: string } }
+              - { name: formTitle, label: Form title, widget: string }
+              - { name: formNote, label: Form note, widget: text }
+              - { name: submitLabel, label: Form button, widget: string }
+              - { name: insideTitle, label: Options section title, widget: string }
+              - { name: insideAccent, label: Options section title (end), widget: string }
+              - { name: insideIntro, label: Options section intro, widget: text }
+              - label: Options
+                name: steps
+                widget: list
+                summary: '{{fields.title}}'
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Text, widget: text }
+              - { name: note, label: Fine print, widget: text, required: false }
+              - name: pdf
+                label: Guide PDF
+                widget: file
+                media_folder: /public/guides
+                public_folder: /guides
+                choose_url: false
+              - { name: pages, label: Number of pages in the PDF, widget: number, value_type: int }
+          - label: Self-Employed Borrower Guide
+            name: self-employed-borrower
+            widget: object
+            fields: *guideFields
+
+  - name: quiz
+    label: Quiz
+    description: Headline and messages for the Purchase & Refinance quiz.
+    editor: { preview: false }
+    files:
+      - name: quiz
+        label: Quiz text
+        file: src/data/quiz.json
+        format: json
+        fields:
+          - { name: headline, label: Headline (line 1), widget: string }
+          - { name: headlineAccent, label: Headline (line 2), widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - label: Last step
+            name: contact
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: note, label: Note, widget: text }
+              - { name: submitLabel, label: Button, widget: string }
+          - label: Thank-you page
+            name: thankYou
+            widget: object
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Text, widget: text }
+              - { name: nextTitle, label: Call section title, widget: string }
+              - { name: nextText, label: Call section text, widget: text }
