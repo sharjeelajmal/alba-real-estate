@@ -33,9 +33,3 @@
   to = "/first-time-homebuyer-guide/"
   status = 302
   force = true
-
-[[redirects]]
-  from = "/styleguide/*"
-  to = "/first-time-homebuyer-guide/"
-  status = 302
-  force = true

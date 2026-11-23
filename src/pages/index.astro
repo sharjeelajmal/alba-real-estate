@@ -5,6 +5,7 @@ import Hero from '@/components/pages/Home/Hero.astro';
 import Resources from '@/components/pages/Home/Resources.astro';
 import Services from '@/components/pages/Home/Services.astro';
 import Team from '@/components/pages/Home/Team.astro';
+import StructuredData from '@/components/shared/StructuredData.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { site } from '@/lib/site';
 ---
@@ -13,6 +14,7 @@ import { site } from '@/lib/site';
   title={`${site.name} | Denver Real Estate & Mortgage`}
   description="Buy, sell and finance your home with one team. Chloe Alba, Realtor, and Jorge Alba, Mortgage Advisor, serving Colorado, California and Arizona."
 >
+  <StructuredData slot="head" />
   <Hero />
   <Services />
   <Team />

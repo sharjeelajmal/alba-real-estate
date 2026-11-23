@@ -1,0 +1,29 @@
+---
+/** Schema.org data for search engines: the business, its two licensed professionals and contact details. */
+import { site } from '@/lib/site';
+
+const url = 'https://albarealestategroup.com';
+const [street, city, rest] = site.contact.address.split(',').map((s) => s.trim());
+const [region, postal] = (rest ?? '').split(' ');
+const data = {
+  '@context': 'https://schema.org',
+  '@type': 'RealEstateAgent',
+  '@id': `${url}/#business`,
+  name: site.name,
+  url,
+  logo: `${url}/og-image.jpg`,
+  image: `${url}/og-image.jpg`,
+  telephone: site.contact.phone,
+  email: site.contact.email,
+  address: { '@type': 'PostalAddress', streetAddress: street, addressLocality: city, addressRegion: region, postalCode: postal, addressCountry: 'US' },
+  areaServed: ['Colorado', 'California', 'Arizona'],
+  parentOrganization: { '@type': 'Organization', name: site.licenses.brokerage },
+  sameAs: site.team.map((m) => m.instagram).filter(Boolean),
+  employee: [
+    { '@type': 'Person', name: 'Chloe Alba', jobTitle: 'Realtor', sameAs: site.team.find((m) => m.name.startsWith('Chloe'))?.instagram },
+    { '@type': 'Person', name: 'Jorge Alba', jobTitle: 'Mortgage Advisor', identifier: `NMLS #${site.licenses.individualNmls}`, sameAs: site.team.find((m) => m.name.startsWith('Jorge'))?.instagram },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(data)} />
