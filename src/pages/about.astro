@@ -1,5 +1,4 @@
 ---
-import chloe from '@/assets/images/chloe-alba.jpg';
 import Cta from '@/components/pages/Home/Cta.astro';
 import Team from '@/components/pages/Home/Team.astro';
 import FeatureGrid from '@/components/shared/FeatureGrid.astro';
@@ -26,9 +25,6 @@ const VALUES = [
     intro="Alba Real Estate Group is Chloe and Jorge Alba. Chloe guides you through buying and selling, Jorge handles the financing, and you get one team that sees the whole picture."
     primary={{ label: 'Book a free 15-minute call', href: site.links.calendly, external: true, track: 'ScheduleCallClick' }}
     secondary={{ label: 'Contact us', href: ROUTES.contact }}
-    image={chloe}
-    imageAlt="Chloe Alba, Realtor"
-    caption={`<span class="font-semibold text-ink">Chloe Alba</span> &nbsp;Realtor, ${site.licenses.brokerage}`}
   />
   <Team />
   <FeatureGrid label="How we work" title="What you can expect from us" items={VALUES} />

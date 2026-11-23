@@ -1,5 +1,4 @@
 ---
-import chloe from '@/assets/images/chloe-alba.jpg';
 import Cta from '@/components/pages/Home/Cta.astro';
 import FeatureGrid from '@/components/shared/FeatureGrid.astro';
 import PageHero from '@/components/shared/PageHero.astro';
@@ -36,9 +35,6 @@ const STEPS = [
     intro="From pricing to closing, Chloe handles the details and keeps you informed every week. If you are buying your next home too, we coordinate both moves."
     primary={{ label: 'Request a home value review', href: site.links.calendly, external: true, track: 'ScheduleCallClick' }}
     secondary={{ label: 'Contact us', href: ROUTES.contact }}
-    image={chloe}
-    imageAlt="Chloe Alba, Realtor"
-    caption={`<span class="font-semibold text-ink">Chloe Alba</span> &nbsp;Realtor, ${site.licenses.brokerage}`}
   />
   <FeatureGrid label="What to expect" title="What it is like to sell with us" items={EXPECT} />
   <Steps label="The process" title="How selling works" steps={STEPS} />
