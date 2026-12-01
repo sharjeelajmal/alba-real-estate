@@ -1,0 +1,95 @@
+---
+/** Home value request (Netlify form "home-value"). Leads are routed to Chloe. Same validation and Lead tracking as other forms. */
+import { Image } from 'astro:assets';
+import chloe from '@/assets/images/chloe-alba.jpg';
+import { ROUTES } from '@/constants/navigation';
+import { site } from '@/lib/site';
+
+const FORM = 'home-value';
+const SUCCESS = '/thank-you/home-value/';
+const UTM_FIELDS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'] as const;
+const FIELDS = [
+  { name: 'property_address', label: 'Property address', type: 'text', autocomplete: 'street-address', inputmode: undefined, placeholder: '123 Main St, Denver, CO', required: true, error: 'Please enter the property address.' },
+  { name: 'full_name', label: 'Full name', type: 'text', autocomplete: 'name', inputmode: undefined, placeholder: 'Jane Smith', required: true, error: 'Please enter your name.' },
+  { name: 'email', label: 'Email', type: 'email', autocomplete: 'email', inputmode: 'email', placeholder: 'you@email.com', required: true, error: 'Enter a valid email address.' },
+  { name: 'phone', label: 'Phone', type: 'tel', autocomplete: 'tel', inputmode: 'tel', placeholder: '(555) 123-4567', required: false, error: 'Enter a valid 10-digit phone number.' },
+] as const;
+const TIMELINES = ['As soon as possible', 'In 1 to 3 months', 'In 3 to 6 months', 'In 6 to 12 months', 'Just curious about my home value'];
+const input =
+  'h-12 w-full rounded-[3px] border border-hairline bg-white px-4 text-base text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-stone/80 hover:border-stone/60 focus:border-ink focus:shadow-[0_0_0_3px_rgb(20_19_17/0.08)] focus:outline-none group-data-invalid/field:border-danger';
+---
+
+<section id="home-value" class="scroll-mt-20 border-t border-hairline bg-white" aria-labelledby="home-value-title">
+  <div class="mx-auto grid max-w-[72rem] gap-12 px-(--spacing-container) py-16 sm:py-24 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <div data-reveal>
+      <p class="text-xs font-medium text-stone">Free home value review</p>
+      <h2 id="home-value-title" class="mt-4 font-heading text-[2.1rem] leading-[1.05] font-semibold text-ink sm:text-[2.8rem]">Discover what your home is worth</h2>
+      <p class="mt-5 max-w-[28rem] text-[0.9375rem] leading-[1.7] text-graphite">
+        Chloe will prepare a personalized value review based on recent sales and current listings near you. Complimentary, personalized and no obligation.
+      </p>
+      <figure class="mt-8 flex items-center gap-4 border-t border-hairline pt-7">
+        <Image src={chloe} alt="Chloe Alba" widths={[96, 160]} sizes="52px" class="size-13 rounded-full object-cover object-top" />
+        <figcaption class="text-[0.8125rem] leading-relaxed text-graphite">
+          <span class="block text-[0.9375rem] font-semibold text-ink">Chloe Alba, Realtor</span>
+          CO Real Estate License {site.licenses.realtorLicense} | {site.licenses.brokerage}
+        </figcaption>
+      </figure>
+    </div>
+
+    <form
+      name={FORM}
+      method="POST"
+      action={SUCCESS}
+      data-netlify="true"
+      netlify-honeypot="company_website"
+      data-lead-form
+      data-success-url={SUCCESS}
+      data-lead-source="Home value review"
+      novalidate
+      class="rounded-[3px] border border-hairline bg-white p-6 shadow-[0_24px_60px_-30px_rgb(20_19_17/0.25)] sm:p-10"
+      data-reveal
+    >
+      <input type="hidden" name="form-name" value={FORM} />
+      <input type="hidden" name="lead_source" value="Home value review" />
+      <input type="hidden" name="page_url" value="" data-page-url />
+      {UTM_FIELDS.map((field) => <input type="hidden" name={field} value="" data-utm={field} />)}
+      <p class="sr-only" aria-hidden="true"><label>Leave this field empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+
+      <div class="grid gap-5">
+        {
+          FIELDS.map((f) => (
+            <div class="group/field grid gap-2" data-field>
+              <label for={`hv-${f.name}`} class="text-[0.8125rem] font-medium text-ink">
+                {f.label}
+                {f.required ? <span class="text-stone" aria-hidden="true"> *</span> : <span class="font-normal text-stone"> (optional)</span>}
+              </label>
+              <input id={`hv-${f.name}`} name={f.name} type={f.type} autocomplete={f.autocomplete} inputmode={f.inputmode} placeholder={f.placeholder} required={f.required} aria-describedby={`hv-${f.name}-error`} class={input} />
+              <p id={`hv-${f.name}-error`} class="hidden text-xs text-danger group-data-invalid/field:block" role="alert">{f.error}</p>
+            </div>
+          ))
+        }
+        <div class="grid gap-2">
+          <label for="hv-timeline" class="text-[0.8125rem] font-medium text-ink">When are you considering selling?</label>
+          <select id="hv-timeline" name="timeline" class={`${input} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><path d=%22M4 6l4 4 4-4%22 fill=%22none%22 stroke=%22%23141311%22 stroke-width=%221.5%22/></svg>')] bg-[length:16px] bg-[right_1rem_center] bg-no-repeat pr-10`}>
+            <option value="">Select your timeline</option>
+            {TIMELINES.map((t) => <option value={t}>{t}</option>)}
+          </select>
+        </div>
+        <div class="group/field" data-field>
+          <label for="hv-consent" class="grid cursor-pointer grid-cols-[auto_1fr] items-start gap-3 text-xs leading-relaxed text-graphite group-data-invalid/field:text-danger">
+            <input id="hv-consent" name="consent" type="checkbox" value="yes" required class="mt-0.5 size-4 cursor-pointer accent-ink" />
+            <span>
+              I agree to be contacted by {site.name} by phone, text and email about my inquiry, including by automated means. Consent is not a condition of any
+              purchase. Msg and data rates may apply. See our <a href={ROUTES.privacy} target="_blank" class="text-ink underline underline-offset-2">Privacy Policy</a>.
+            </span>
+          </label>
+        </div>
+        <button type="submit" data-submit class="flex h-13 w-full items-center justify-center rounded-[3px] bg-ink px-6 text-[0.9375rem] font-semibold whitespace-nowrap text-white transition-colors duration-300 hover:bg-black aria-busy:pointer-events-none aria-busy:opacity-70">
+          Get my free home value
+        </button>
+        <p class="-mt-2 text-center text-xs text-danger empty:hidden" role="alert" aria-live="polite" data-form-status></p>
+        <p class="-mt-1 text-center text-xs text-stone">Complimentary &nbsp;|&nbsp; Personalized &nbsp;|&nbsp; No obligation</p>
+      </div>
+    </form>
+  </div>
+</section>

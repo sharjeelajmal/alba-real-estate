@@ -1,0 +1,24 @@
+---
+/** After the home value form. Fires the Lead event once (scripts/forms.ts). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ROUTES } from '@/constants/navigation';
+import { site } from '@/lib/site';
+---
+
+<BaseLayout title="Request received" description="Your home value request was received." noindex>
+  <section class="bg-paper" data-lead-confirmation>
+    <div class="mx-auto max-w-[72rem] px-(--spacing-container) py-20 sm:py-28">
+      <p class="flex items-center gap-3 text-xs font-medium text-stone animate-fade"><span class="h-px w-7 bg-stone/60" aria-hidden="true"></span>Request received</p>
+      <h1 class="mt-5 max-w-[18ch] font-heading text-[2.4rem] leading-[1.04] font-semibold text-ink sm:text-[3.4rem]">
+        <span class="block overflow-hidden pb-[0.08em]"><span class="block animate-rise" style="animation-delay:100ms">Thanks, Chloe is on it.</span></span>
+      </h1>
+      <p class="mt-5 max-w-[34rem] text-base leading-[1.7] text-graphite animate-fade animation-delay-300">
+        Chloe will review recent sales near you and reach out with your personalized home value, usually within one business day.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 animate-fade animation-delay-400">
+        <a href={site.links.calendly} target="_blank" rel="noopener" data-track="ScheduleCallClick" class="inline-flex h-13 items-center rounded-[3px] bg-ink px-7 text-[0.9375rem] font-semibold whitespace-nowrap text-white transition-colors hover:bg-black">Book a free 15-minute call</a>
+        <a href={ROUTES.selling} class="text-[0.9375rem] font-medium text-ink underline decoration-stone/50 underline-offset-[6px] hover:decoration-ink">Back to selling</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

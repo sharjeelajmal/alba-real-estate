@@ -2,6 +2,7 @@
 import Cta from '@/components/pages/Home/Cta.astro';
 import FeatureGrid from '@/components/shared/FeatureGrid.astro';
 import PageHero from '@/components/shared/PageHero.astro';
+import HomeValueForm from '@/components/pages/Selling/HomeValueForm.astro';
 import Steps from '@/components/shared/Steps.astro';
 import { ROUTES } from '@/constants/navigation';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -33,10 +34,11 @@ const STEPS = [
     label="Selling"
     lines={['Sell with a plan,', 'not a guess.']}
     intro="From pricing to closing, Chloe handles the details and keeps you informed every week. If you are buying your next home too, we coordinate both moves."
-    primary={{ label: 'Request a home value review', href: site.links.calendly, external: true, track: 'ScheduleCallClick' }}
+    primary={{ label: 'Get your free home value', href: '#home-value' }}
     secondary={{ label: 'Contact us', href: ROUTES.contact }}
   />
-  <FeatureGrid label="What to expect" title="What it is like to sell with us" items={EXPECT} />
-  <Steps label="The process" title="How selling works" steps={STEPS} />
+  <HomeValueForm />
+  <FeatureGrid label="What to expect" title="What it is like to sell with us" items={EXPECT} tone="paper" />
+  <Steps label="The process" title="How selling works" steps={STEPS} tone="white" />
   <Cta />
 </BaseLayout>

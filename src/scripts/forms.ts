@@ -22,6 +22,7 @@ const VALIDATORS: Record<string, Validator> = {
     return d.length === 10 || (d.length === 11 && d.startsWith('1'));
   },
   email: (i) => EMAIL_RE.test(i.value.trim()),
+  property_address: (i) => i.value.trim().length >= 6,
   consent: (i) => i.checked,
 };
 
@@ -59,6 +60,11 @@ function setInvalid(input: HTMLInputElement, invalid: boolean): void {
 function validate(input: HTMLInputElement): boolean {
   const rule = VALIDATORS[input.name];
   if (!rule) return true;
+  // Optional fields (e.g. phone on the home value form) are only checked when filled in
+  if (!input.required && input.type !== 'checkbox' && !input.value.trim()) {
+    setInvalid(input, false);
+    return true;
+  }
   const ok = rule(input);
   setInvalid(input, !ok);
   return ok;

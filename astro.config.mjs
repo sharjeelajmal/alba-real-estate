@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 /** Routes that must never be indexed or listed in the sitemap. */
-const PRIVATE_ROUTES = ['/thank-you/', '/admin/', '/404', '/home-preview/'];
+const PRIVATE_ROUTES = ['/thank-you/', '/admin/', '/404'];
 
 export default defineConfig({
   site: 'https://albarealestategroup.com',
