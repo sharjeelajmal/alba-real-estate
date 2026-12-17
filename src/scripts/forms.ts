@@ -106,7 +106,12 @@ function initForm(form: HTMLFormElement): void {
     }
 
     submit?.setAttribute('aria-busy', 'true');
-    const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+    // Send only filled-in fields, so lead notification emails don't list empty lines (e.g. UTM tags on direct visits)
+    const params = new URLSearchParams();
+    for (const [key, value] of new FormData(form)) {
+      if (typeof value === 'string' && (key === 'form-name' || value.trim() !== '')) params.append(key, value);
+    }
+    const body = params.toString();
 
     try {
       if (!IS_LOCAL) {
