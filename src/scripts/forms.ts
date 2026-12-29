@@ -147,6 +147,16 @@ function initForm(form: HTMLFormElement): void {
 /** On a thank-you page ([data-lead-confirmation]), fire the Lead event once for a real submission. */
 export function confirmLead(): void {
   if (!document.querySelector('[data-lead-confirmation]')) return;
+  // Konnectd (GHL) embedded forms redirect here with ?lead=<form>; fire once, then drop the param so a reload doesn't re-fire.
+  const params = new URLSearchParams(window.location.search);
+  const ghlLead = params.get('lead');
+  if (ghlLead) {
+    params.delete('lead');
+    const query = params.toString();
+    history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : '') + window.location.hash);
+    track('Lead', { content_name: ghlLead, lead_source: 'Contact page' });
+    return;
+  }
   try {
     const pending = sessionStorage.getItem(LEAD_PENDING_KEY);
     if (!pending) return;
