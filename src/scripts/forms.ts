@@ -147,14 +147,19 @@ function initForm(form: HTMLFormElement): void {
 /** On a thank-you page ([data-lead-confirmation]), fire the Lead event once for a real submission. */
 export function confirmLead(): void {
   if (!document.querySelector('[data-lead-confirmation]')) return;
-  // Konnectd (GHL) embedded forms redirect here with ?lead=<form>; fire once, then drop the param so a reload doesn't re-fire.
-  const params = new URLSearchParams(window.location.search);
-  const ghlLead = params.get('lead');
+  // Konnectd (GHL) embedded forms redirect here with ?lead=<form>. The URL is left untouched (rewriting it makes
+  // Pixel/GA4 log a second page view); a short session flag stops a reload from firing Lead twice.
+  const ghlLead = new URLSearchParams(window.location.search).get('lead');
   if (ghlLead) {
-    params.delete('lead');
-    const query = params.toString();
-    history.replaceState(null, '', window.location.pathname + (query ? `?${query}` : '') + window.location.hash);
-    track('Lead', { content_name: ghlLead, lead_source: 'Contact page' });
+    const key = 'alba_ghl_lead_at';
+    let fire = true;
+    try {
+      fire = Date.now() - Number(sessionStorage.getItem(key) ?? 0) > 5 * 60 * 1000;
+      if (fire) sessionStorage.setItem(key, String(Date.now()));
+    } catch {
+      /* storage blocked: fire anyway */
+    }
+    if (fire) track('Lead', { content_name: ghlLead, lead_source: 'Contact page' });
     return;
   }
   try {
